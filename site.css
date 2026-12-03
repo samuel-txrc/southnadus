@@ -7,6 +7,7 @@
   --line: #d8dcd4;
   --accent: #146647;
   --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --measure: 40rem;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
@@ -23,6 +24,12 @@
     --line: #333a35;
     --accent: #3ecf8e;
   }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
@@ -53,25 +60,28 @@ a:hover {
 }
 
 .site-header,
-.site-footer,
-main {
-  box-sizing: border-box;
-  max-width: 40rem;
-  margin: 0 auto;
-  padding-left: var(--space-4);
-  padding-right: var(--space-4);
+.site-footer {
+  width: 100%;
+  flex: 0 0 auto;
+  background: var(--surface);
 }
 
 .site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding-top: var(--space-4);
-  padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--line);
-  background: var(--surface);
-  max-width: none;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.bar {
+  width: min(var(--measure), 100%);
+  margin: 0 auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
 }
 
 .site-header .bar {
@@ -79,9 +89,8 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  width: 100%;
-  max-width: 40rem;
-  margin: 0 auto;
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
 }
 
 .brand {
@@ -109,9 +118,10 @@ main {
 }
 
 main {
+  width: min(var(--measure), 100%);
+  margin: 0 auto;
   flex: 1 0 auto;
-  padding-top: var(--space-8);
-  padding-bottom: var(--space-8);
+  padding: var(--space-8) var(--space-4);
 }
 
 h1 {
@@ -133,18 +143,7 @@ p {
   margin: var(--space-3) 0;
 }
 
-.site-footer {
-  max-width: none;
-  border-top: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text-muted);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
 .site-footer .bar {
-  max-width: 40rem;
-  margin: 0 auto;
   padding-top: var(--space-6);
   padding-bottom: var(--space-8);
 }
