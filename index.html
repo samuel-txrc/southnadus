@@ -7,19 +7,26 @@
     try { document.documentElement.dataset.theme = localStorage.getItem("sn-theme") || "light"; }
     catch (e) { document.documentElement.dataset.theme = "light"; }
   </script>
-  <title>South Nadus Research</title>
-  <meta name="description" content="South Nadus Research reads keyword data from the company’s Google Ads account.">
+  <title>South Nadus</title>
+  <meta name="description" content="MarkUp draws on the page you are reading in desktop Chrome. It is not available to install yet.">
+  <link rel="canonical" href="https://southnadus.com/">
   <link rel="stylesheet" href="/site.css">
 </head>
-<body data-page="research">
-  <main class="wrap prose">
-    <h1>South Nadus Research</h1>
-    <h2>What this program does</h2>
-    <p>South Nadus Research reads keyword data from the company’s Google Ads account. It runs on a computer the company controls. A person signs in with the Google account that can open that Ads account.</p>
-    <p>The program reads search volumes, related keyword ideas, advertiser competition, and bid estimates. Those figures are used to decide which products are worth building. Advertiser competition is a Google Ads measure. It is not a ranking of ordinary search results.</p>
-    <h2>Why it asks for Google Ads access</h2>
-    <p>Google asks for permission to access the Ads account. The program uses that permission to read the keyword figures above. It does not create campaigns, and it does not spend money on ads.</p>
-    <p>The <a href="/privacy/">privacy policy</a> says what data is read, where it is kept, and who to write to.</p>
+<body data-page="home">
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>South Nadus</h1>
+        <h2>MarkUp</h2>
+        <p class="sub">Draw on the page you are reading. The marks stay in place as you scroll, until you close MarkUp. This is for desktop Chrome. It is not available to install yet. The Chrome Web Store listing is in review.</p>
+        <div class="cta">
+          <a class="btn" href="/markup/">Open the MarkUp page</a>
+        </div>
+      </div>
+      <div class="stage">
+        <img src="/markup/panel.png" width="1280" height="800" alt="MarkUp on a sample page, with a circle and an arrow, and the tall panel.">
+      </div>
+    </section>
   </main>
   <script src="/site.js"></script>
 </body>

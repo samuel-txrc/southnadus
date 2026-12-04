@@ -115,6 +115,13 @@ h1 {
   letter-spacing: -0.03em;
 }
 
+.hero h2 {
+  margin: 24px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
 .sub { margin: 16px 0 0; max-width: 42rem; color: var(--muted); }
 
 .cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }

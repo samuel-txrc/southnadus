@@ -1,6 +1,7 @@
 (function () {
   var page = document.body.dataset.page;
   var markupPage = page === "markup" || page === "markup-privacy";
+  var studioPage = page === "home" || markupPage;
 
   function link(href, label, current) {
     var a = document.createElement("a");
@@ -22,9 +23,9 @@
   var nav = document.createElement("nav");
   nav.className = "nav-links";
   nav.setAttribute("aria-label", "Pages");
-  nav.append(link("/", "Research", page === "research"));
+  nav.append(link("/research/", "Research", page === "research"));
   nav.append(link("/markup/", "MarkUp", page === "markup"));
-  nav.append(link(markupPage ? "/markup/privacy/" : "/privacy/", "Privacy policy", page === "privacy" || page === "markup-privacy"));
+  nav.append(link(studioPage ? "/markup/privacy/" : "/privacy/", "Privacy policy", page === "privacy" || page === "markup-privacy"));
   if (page === "markup") {
     nav.append(link("#how", "How it works", false));
     nav.append(link("#limit", "Limit", false));
@@ -44,11 +45,11 @@
 
   var footer = document.createElement("footer");
   footer.className = "wrap";
-  var address = markupPage ? "nadusinvestments@gmail.com" : "samueljoseph2014@gmail.com";
+  var address = studioPage ? "nadusinvestments@gmail.com" : "samueljoseph2014@gmail.com";
   var company = document.createElement("span");
   company.textContent = "South Nadus Holdings Pty Ltd. ABN 77 701 844 046.";
   var contact = document.createElement("span");
-  contact.textContent = markupPage ? "Issues, feedback, and improvements" : "Contact for this program";
+  contact.textContent = studioPage ? "Issues, feedback, and improvements" : "Contact for this program";
   footer.append(company, contact, link("mailto:" + address, address, false));
 
   document.body.prepend(header);
