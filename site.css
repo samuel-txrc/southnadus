@@ -143,6 +143,29 @@ h1 {
 
 .stage img { display: block; width: 100%; height: auto; border-radius: 8px; }
 
+.pictures {
+  display: grid;
+  gap: 32px;
+  padding: 0 0 48px;
+}
+
+.pictures figure { margin: 0; }
+
+.pictures img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.pictures figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
