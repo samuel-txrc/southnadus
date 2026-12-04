@@ -38,8 +38,9 @@
   company.textContent = "South Nadus Holdings Pty Ltd. ABN 77 701 844 046.";
 
   var contact = document.createElement("p");
+  var address = markupPage ? "nadusinvestments@gmail.com" : "samueljoseph2014@gmail.com";
   contact.append(markupPage ? "Issues, feedback, and improvements: " : "Contact for this program: ");
-  contact.append(link("mailto:samueljoseph2014@gmail.com", "samueljoseph2014@gmail.com", false));
+  contact.append(link("mailto:" + address, address, false));
 
   footerBar.append(company, contact);
   footer.append(footerBar);
