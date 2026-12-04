@@ -18,11 +18,12 @@
   var brand = link("/", "South Nadus", false);
   brand.className = "brand";
 
+  var markupPage = page === "markup" || page === "markup-privacy";
   var nav = document.createElement("nav");
   nav.setAttribute("aria-label", "Pages");
   nav.append(link("/", "Research", page === "research"));
   nav.append(link("/markup/", "MarkUp", page === "markup"));
-  nav.append(link("/privacy/", "Privacy policy", page === "privacy"));
+  nav.append(link(markupPage ? "/markup/privacy/" : "/privacy/", "Privacy policy", page === "privacy" || page === "markup-privacy"));
 
   headerBar.append(brand, nav);
   header.append(headerBar);
@@ -37,7 +38,7 @@
   company.textContent = "South Nadus Holdings Pty Ltd. ABN 77 701 844 046.";
 
   var contact = document.createElement("p");
-  contact.append(page === "markup" ? "Issues, feedback, and improvements: " : "Contact for this program: ");
+  contact.append(markupPage ? "Issues, feedback, and improvements: " : "Contact for this program: ");
   contact.append(link("mailto:samueljoseph2014@gmail.com", "samueljoseph2014@gmail.com", false));
 
   footerBar.append(company, contact);
