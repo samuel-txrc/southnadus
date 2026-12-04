@@ -26,11 +26,6 @@
   nav.append(link("/research/", "Research", page === "research"));
   nav.append(link("/markup/", "MarkUp", page === "markup"));
   nav.append(link(studioPage ? "/markup/privacy/" : "/privacy/", "Privacy policy", page === "privacy" || page === "markup-privacy"));
-  if (page === "markup") {
-    nav.append(link("#how", "How it works", false));
-    nav.append(link("#limit", "Limit", false));
-    nav.append(link("#questions", "Questions", false));
-  }
 
   var spacer = document.createElement("span");
   spacer.className = "sp";
