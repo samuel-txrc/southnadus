@@ -3,12 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("sn-theme") || "light"; }
+    catch (e) { document.documentElement.dataset.theme = "light"; }
+  </script>
   <title>South Nadus Research</title>
   <meta name="description" content="South Nadus Research reads keyword data from the company’s Google Ads account.">
   <link rel="stylesheet" href="/site.css">
 </head>
 <body data-page="research">
-  <main>
+  <main class="wrap prose">
     <h1>South Nadus Research</h1>
     <h2>What this program does</h2>
     <p>South Nadus Research reads keyword data from the company’s Google Ads account. It runs on a computer the company controls. A person signs in with the Google account that can open that Ads account.</p>

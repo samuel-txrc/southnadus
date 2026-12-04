@@ -1,5 +1,6 @@
 (function () {
   var page = document.body.dataset.page;
+  var markupPage = page === "markup" || page === "markup-privacy";
 
   function link(href, label, current) {
     var a = document.createElement("a");
@@ -10,41 +11,58 @@
   }
 
   var header = document.createElement("header");
-  header.className = "site-header";
+  header.className = "nav";
 
-  var headerBar = document.createElement("div");
-  headerBar.className = "bar";
+  var bar = document.createElement("div");
+  bar.className = "nav-in";
 
   var brand = link("/", "South Nadus", false);
   brand.className = "brand";
 
-  var markupPage = page === "markup" || page === "markup-privacy";
   var nav = document.createElement("nav");
+  nav.className = "nav-links";
   nav.setAttribute("aria-label", "Pages");
   nav.append(link("/", "Research", page === "research"));
   nav.append(link("/markup/", "MarkUp", page === "markup"));
   nav.append(link(markupPage ? "/markup/privacy/" : "/privacy/", "Privacy policy", page === "privacy" || page === "markup-privacy"));
+  if (page === "markup") {
+    nav.append(link("#how", "How it works", false));
+    nav.append(link("#limit", "Limit", false));
+    nav.append(link("#questions", "Questions", false));
+  }
 
-  headerBar.append(brand, nav);
-  header.append(headerBar);
+  var spacer = document.createElement("span");
+  spacer.className = "sp";
+
+  var theme = document.createElement("button");
+  theme.type = "button";
+  theme.id = "theme";
+  theme.setAttribute("aria-label", "Switch colour theme");
+
+  bar.append(brand, nav, spacer, theme);
+  header.append(bar);
 
   var footer = document.createElement("footer");
-  footer.className = "site-footer";
-
-  var footerBar = document.createElement("div");
-  footerBar.className = "bar";
-
-  var company = document.createElement("p");
-  company.textContent = "South Nadus Holdings Pty Ltd. ABN 77 701 844 046.";
-
-  var contact = document.createElement("p");
+  footer.className = "wrap";
   var address = markupPage ? "nadusinvestments@gmail.com" : "samueljoseph2014@gmail.com";
-  contact.append(markupPage ? "Issues, feedback, and improvements: " : "Contact for this program: ");
-  contact.append(link("mailto:" + address, address, false));
-
-  footerBar.append(company, contact);
-  footer.append(footerBar);
+  var company = document.createElement("span");
+  company.textContent = "South Nadus Holdings Pty Ltd. ABN 77 701 844 046.";
+  var contact = document.createElement("span");
+  contact.textContent = markupPage ? "Issues, feedback, and improvements" : "Contact for this program";
+  footer.append(company, contact, link("mailto:" + address, address, false));
 
   document.body.prepend(header);
   document.body.append(footer);
+
+  var root = document.documentElement;
+  function paint() {
+    theme.textContent = root.dataset.theme === "dark" ? "Light" : "Dark";
+  }
+  theme.addEventListener("click", function () {
+    var next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("sn-theme", next); } catch (e) {}
+    paint();
+  });
+  paint();
 })();

@@ -3,12 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("sn-theme") || "light"; }
+    catch (e) { document.documentElement.dataset.theme = "light"; }
+  </script>
   <title>MarkUp privacy policy</title>
   <meta name="description" content="MarkUp captures the visible page to build an image on this device. That image is not uploaded.">
   <link rel="stylesheet" href="/site.css">
 </head>
 <body data-page="markup-privacy">
-  <main>
+  <main class="wrap prose">
     <h1>MarkUp privacy policy</h1>
     <p>4 December 2026.</p>
     <p>This policy covers MarkUp, the extension described on the <a href="/markup/">MarkUp page</a>. South Nadus Holdings Pty Ltd, ABN 77 701 844 046, is responsible for it.</p>
